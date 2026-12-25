@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Спортивная лига: панель управления</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen bg-bg p-4 font-main text-text">
+  <p id="status" class="mt-10 text-center text-lg font-semibold" role="status">Проверка доступа...</p>
+
+  <div id="panel" class="mx-auto max-w-6xl space-y-4" hidden>
+    <header class="card flex items-center justify-between gap-4">
+      <h1 class="text-2xl font-bold text-primary">Спортивная лига</h1>
+      <button id="logout" class="btn bg-primary" type="button">Выйти</button>
+    </header>
+
+    <div class="grid gap-4 lg:grid-cols-3">
+      <section class="card">
+        <h2 class="mb-3 font-semibold">Поиск</h2>
+        <input id="search" class="input" type="search" placeholder="Поиск по названию..." aria-label="Поиск по названию">
+      </section>
+
+      <section class="card lg:col-span-2">
+        <h2 id="form-title" class="mb-3 font-semibold">Добавление команды</h2>
+        <form id="team-form" class="grid gap-3 sm:grid-cols-2">
+          <input class="input" name="name" placeholder="Название" aria-label="Название" maxlength="100" required>
+          <input class="input" name="city" placeholder="Город" aria-label="Город" maxlength="100" required>
+          <input class="input" name="coach" placeholder="Тренер" aria-label="Тренер" maxlength="100" required>
+          <input class="input" name="points" type="number" min="0" max="1000000" step="1" placeholder="Количество очков" aria-label="Количество очков" required>
+          <div class="flex justify-end gap-2 sm:col-span-2">
+            <button id="cancel" class="btn bg-slate-500" type="button" hidden>Отмена</button>
+            <button id="submit" class="btn bg-accent">Добавить</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <p id="error" class="text-danger" role="alert"></p>
+
+    <section class="card">
+      <h2 class="mb-3 font-semibold">Команды</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead class="border-b-2 border-primary text-primary">
+            <tr>
+              <th class="p-2">Название</th>
+              <th class="p-2">Город</th>
+              <th class="p-2">Тренер</th>
+              <th class="p-2">Очки</th>
+              <th class="p-2"><span class="sr-only">Действия</span></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="p-4 text-center text-slate-500" hidden></p>
+    </section>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
