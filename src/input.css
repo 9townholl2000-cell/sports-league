@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0f3d91;
+  --color-accent: #16a34a;
+  --color-bg: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-danger: #dc2626;
+
+  --font-main: "Montserrat", sans-serif;
+}
+
+@layer components {
+  .card { @apply rounded-2xl bg-surface p-5 shadow-sm; }
+  .input { @apply w-full rounded-lg border border-slate-300 bg-surface px-3 py-2 outline-none focus:border-primary focus:ring-2 focus:ring-primary/30; }
+  .btn { @apply cursor-pointer rounded-lg px-4 py-2 font-semibold text-white transition hover:opacity-90 disabled:opacity-50; }
+}
